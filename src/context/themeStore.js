@@ -14,14 +14,7 @@ export function getInitialTheme() {
     // Ignore storage errors
   }
 
-  if (
-    typeof window !== 'undefined' &&
-    typeof window.matchMedia === 'function' &&
-    window.matchMedia('(prefers-color-scheme: dark)').matches
-  ) {
-    return 'dark';
-  }
-
+  // Light "papier Wikipédia" par défaut : le mode sombre est un choix manuel.
   return 'light';
 }
 

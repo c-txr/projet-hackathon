@@ -101,23 +101,135 @@ export default function Quiz({
 
   return (
     <section className={styles.container} aria-labelledby="quiz-question-title">
-      <header className={styles.topBar}>
+      <header className={styles.header}>
         <button
           type="button"
           className={styles.quitBtn}
           aria-label="Quitter le quiz et revenir aux thèmes"
           onClick={handleQuit}
         >
-          ✕ Quitter
+          ✕
         </button>
 
-        <div className={styles.metaGroup}>
-          <span className={styles.stepPill}>
-            Question {index + 1} / {questions.length}
-          </span>
-          <span className={styles.scorePill}>{score} XP</span>
+        <div className={styles.headerTitles}>
+          <p className={styles.brandTitle}>WIKI LEARN</p>
+          <p className={styles.subtitle}>
+            {themeConfig?.label || category} : {title}
+          </p>
         </div>
+
+        <span className={styles.counter} aria-label={`Question ${index + 1} sur ${questions.length}`}>
+          {index + 1} / {questions.length}
+        </span>
       </header>
+
+      <div className={styles.visualContainer}>
+        <img
+          loading="lazy"
+          src={themeConfig?.quizImage || '/assets/mascotte.png'}
+          alt={themeConfig?.quizImageAlt || title}
+          className={styles.mainImg}
+        />
+
+        <img
+          src={
+            mood === 'success'
+              ? '/assets/mascotte-cheerleader.png'
+              : mood === 'error'
+                ? '/assets/cheerleader-sad.png'
+                : '/assets/teaching.png'
+          }
+          alt=""
+          aria-hidden="true"
+          className={`${styles.mascot} ${styles[mood]}`}
+        />
+      </div>
+
+      <h1 id="quiz-question-title" className={styles.question}>
+        {currentQ.question}
+      </h1>
+
+      <div
+        className={styles.answersList}
+        role="group"
+        aria-label="Choix de réponses"
+      >
+        {currentQ.options.map((option, i) => {
+          let stateClass = '';
+          let statusIcon = null;
+
+          if (isAnswered) {
+            if (i === currentQ.correct) {
+              stateClass = styles.answerCorrect;
+              statusIcon = '✓';
+            } else if (i === selectedAnswer) {
+              stateClass = styles.answerIncorrect;
+              statusIcon = '✕';
+            } else {
+              stateClass = styles.answerDimmed;
+            }
+          }
+
+          return (
+            <button
+              key={i}
+              type="button"
+              className={`${styles.answerBtn} ${stateClass}`}
+              onClick={() => handleAnswer(i)}
+              disabled={isAnswered}
+            >
+              <span className={styles.keyHint} aria-hidden="true">
+                {i + 1}
+              </span>
+              <span className={styles.answerLabel}>{option}</span>
+              {statusIcon && (
+                <span className={styles.statusIcon} aria-hidden="true">
+                  {statusIcon}
+                </span>
+              )}
+            </button>
+          );
+        })}
+      </div>
+
+      {isCorrectAnswer && (
+        <div className={styles.xpBonus} aria-hidden="true">
+          +50 XP !
+        </div>
+      )}
+
+      {isAnswered && (
+        <div
+          className={`${styles.feedbackBox} ${isCorrectAnswer ? styles.feedbackSuccess : styles.feedbackError}`}
+          role="status"
+          aria-live="polite"
+        >
+          <div className={styles.feedbackTextWrap}>
+            <p className={styles.feedbackLead}>
+              {isCorrectAnswer
+                ? 'Bonne réponse !'
+                : `Bonne réponse : ${currentQ.options[currentQ.correct]}`}
+            </p>
+            {currentQ.feedback && (
+              <p className={styles.feedbackBody}>{currentQ.feedback}</p>
+            )}
+          </div>
+
+          <button
+            ref={nextButtonRef}
+            type="button"
+            className={styles.nextBtn}
+            onClick={handleNext}
+          >
+            {isLastQuestion ? 'Voir le résultat →' : 'Suivant →'}
+          </button>
+        </div>
+      )}
+
+      <p className={styles.keyboardTip}>
+        Clavier : touches <kbd>1</kbd>–<kbd>4</kbd> pour répondre,{' '}
+        <kbd>Entrée</kbd> pour continuer.
+      </p>
 
       <div
         className={styles.progressTrack}
@@ -128,127 +240,9 @@ export default function Quiz({
         aria-valuemax={questions.length}
       >
         <div
-          className={styles.progressFill}
+          className={styles.progressBar}
           style={{ width: `${progressPercent}%` }}
         />
-      </div>
-
-      <div className={styles.quizCard}>
-        <div className={styles.cardHeader}>
-          <p className={styles.themeHeading}>
-            {themeConfig?.label || category} · {title}
-          </p>
-        </div>
-
-        <div className={styles.visualBanner}>
-          <img
-            loading="lazy"
-            src={themeConfig?.quizImage || '/assets/mascotte.png'}
-            alt={themeConfig?.quizImageAlt || title}
-            className={styles.bannerImg}
-          />
-
-          <div className={`${styles.mascotBadge} ${styles[mood]}`}>
-            <img
-              src={
-                mood === 'success'
-                  ? '/assets/mascotte-cheerleader.png'
-                  : mood === 'error'
-                    ? '/assets/cheerleader-sad.png'
-                    : '/assets/teaching.png'
-              }
-              alt=""
-              aria-hidden="true"
-              className={styles.mascotImg}
-            />
-          </div>
-
-          {isCorrectAnswer && (
-            <span className={styles.xpFloat} aria-hidden="true">
-              +50 XP !
-            </span>
-          )}
-        </div>
-
-        <h1 id="quiz-question-title" className={styles.question}>
-          {currentQ.question}
-        </h1>
-
-        <div
-          className={styles.answersGrid}
-          role="group"
-          aria-label="Choix de réponses"
-        >
-          {currentQ.options.map((option, i) => {
-            let stateClass = '';
-            let statusIcon = null;
-
-            if (isAnswered) {
-              if (i === currentQ.correct) {
-                stateClass = styles.answerCorrect;
-                statusIcon = '✓';
-              } else if (i === selectedAnswer) {
-                stateClass = styles.answerIncorrect;
-                statusIcon = '✕';
-              } else {
-                stateClass = styles.answerDimmed;
-              }
-            }
-
-            return (
-              <button
-                key={i}
-                type="button"
-                className={`${styles.answerBtn} ${stateClass}`}
-                onClick={() => handleAnswer(i)}
-                disabled={isAnswered}
-              >
-                <span className={styles.keyHint} aria-hidden="true">
-                  {i + 1}
-                </span>
-                <span className={styles.answerLabel}>{option}</span>
-                {statusIcon && (
-                  <span className={styles.statusIcon} aria-hidden="true">
-                    {statusIcon}
-                  </span>
-                )}
-              </button>
-            );
-          })}
-        </div>
-
-        <p className={styles.keyboardTip}>
-          Raccourcis clavier : touches <kbd>1</kbd> à <kbd>4</kbd> pour
-          répondre, <kbd>Entrée</kbd> pour continuer.
-        </p>
-
-        {isAnswered && (
-          <div
-            className={`${styles.feedbackBox} ${isCorrectAnswer ? styles.feedbackSuccess : styles.feedbackError}`}
-            role="status"
-            aria-live="polite"
-          >
-            <div className={styles.feedbackContent}>
-              <p className={styles.feedbackTitle}>
-                {isCorrectAnswer
-                  ? 'Bonne réponse ! (+50 XP)'
-                  : `Pas tout à fait — la bonne réponse était : ${currentQ.options[currentQ.correct]}`}
-              </p>
-              {currentQ.feedback && (
-                <p className={styles.feedbackText}>{currentQ.feedback}</p>
-              )}
-            </div>
-
-            <button
-              ref={nextButtonRef}
-              type="button"
-              className={styles.nextBtn}
-              onClick={handleNext}
-            >
-              {isLastQuestion ? 'Voir mes résultats →' : 'Question suivante →'}
-            </button>
-          </div>
-        )}
       </div>
     </section>
   );

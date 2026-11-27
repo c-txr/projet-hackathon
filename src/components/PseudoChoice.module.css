@@ -3,118 +3,108 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: var(--space-6) var(--space-4);
+  padding: max(var(--space-6), env(safe-area-inset-top)) var(--space-5)
+    max(var(--space-6), env(safe-area-inset-bottom));
   background-color: var(--bg-page);
 }
 
+.stage {
+  width: 100%;
+  max-width: 440px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-6);
+}
+
+.mascotImg {
+  width: clamp(140px, 36vw, 190px);
+  height: auto;
+  object-fit: contain;
+  animation: floatMascot 3s ease-in-out infinite;
+}
+
+/* Carte blanche très arrondie à fine bordure nette (fidèle à la DA originale) */
 .card {
   width: 100%;
-  max-width: 480px;
   background-color: var(--bg-surface);
-  border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-xl);
-  padding: var(--space-8) var(--space-6);
-  box-shadow: var(--shadow-md);
+  border: 2px solid var(--border-ink);
+  border-radius: 44px;
+  padding: 36px 24px;
   display: flex;
   flex-direction: column;
   align-items: center;
   text-align: center;
 }
 
-.mascotWrap {
-  width: 140px;
-  height: 140px;
-  border-radius: 50%;
-  background-color: var(--bg-surface-subtle);
-  border: 1px solid var(--border-subtle);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: var(--space-3);
-  margin-bottom: var(--space-6);
-}
-
-.mascotImg {
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-  animation: floatMascot 3.2s ease-in-out infinite;
-}
-
-.form {
-  width: 100%;
-  display: flex;
-  flex-direction: column;
-  align-items: stretch;
-}
-
 .title {
-  font-size: 1.75rem;
-  font-weight: 700;
-  margin-bottom: var(--space-2);
-}
-
-.subtitle {
-  font-size: 0.95rem;
-  color: var(--text-secondary);
+  font-family: var(--font-serif);
+  font-size: clamp(1.45rem, 5vw, 1.7rem);
+  font-weight: 400;
+  color: var(--text-primary);
   margin-bottom: var(--space-6);
 }
 
-.label {
-  text-align: left;
-  font-size: 0.85rem;
-  font-weight: 600;
-  color: var(--text-secondary);
-  margin-bottom: var(--space-2);
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
 }
 
 .input {
   width: 100%;
-  height: 52px;
-  padding: 0 var(--space-4);
-  border-radius: var(--radius-md);
-  border: 1.5px solid var(--border-default);
-  background-color: var(--bg-surface-subtle);
+  height: 54px;
+  border-radius: var(--radius-pill);
+  border: 2px solid var(--border-ink);
+  background-color: var(--bg-input);
   color: var(--text-primary);
-  font-size: 1.05rem;
-  transition: border-color 0.15s ease, background-color 0.15s ease;
+  padding: 0 var(--space-5);
+  font-size: 1.08rem;
+  text-align: center;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
 }
 
 .input:focus {
-  border-color: var(--wiki-blue);
   background-color: var(--bg-surface);
+  border-color: var(--wiki-blue);
   outline: none;
   box-shadow: 0 0 0 3px var(--wiki-blue-soft);
 }
 
 .error {
-  margin-top: var(--space-2);
-  text-align: left;
-  font-size: 0.88rem;
+  margin-top: var(--space-3);
+  font-size: 0.9rem;
   font-weight: 600;
   color: var(--error);
 }
 
 .submitBtn {
   margin-top: var(--space-6);
-  padding: 14px var(--space-6);
-  border-radius: var(--radius-pill);
-  border: none;
   background-color: var(--wiki-blue);
   color: var(--text-on-accent);
   font-family: var(--font-serif);
-  font-size: 1.08rem;
-  font-weight: 700;
-  transition: background-color 0.15s ease, transform 0.15s ease;
+  font-size: 1.25rem;
+  padding: 10px 48px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-ink);
+  box-shadow: 0 4px 0 var(--wiki-blue-shadow);
+  transition: transform 0.15s ease, background-color 0.15s ease;
 }
 
 .submitBtn:hover {
   background-color: var(--wiki-blue-hover);
-  transform: translateY(-1px);
+  transform: scale(1.03);
 }
 
 .submitBtn:active {
-  transform: translateY(0);
+  transform: translateY(2px);
+  box-shadow: 0 2px 0 var(--wiki-blue-shadow);
 }
 
 @keyframes floatMascot {
@@ -123,12 +113,12 @@
     transform: translateY(0);
   }
   50% {
-    transform: translateY(-8px);
+    transform: translateY(-10px);
   }
 }
 
 @media (min-width: 640px) {
   .card {
-    padding: var(--space-10) var(--space-8);
+    padding: 42px 34px;
   }
 }

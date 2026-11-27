@@ -21,32 +21,26 @@ export default function PseudoChoice({ onNext }) {
 
   return (
     <main className={styles.page}>
-      <section className={styles.card} aria-labelledby="pseudo-heading">
-        <div className={styles.mascotWrap}>
-          <img
-            src="/assets/mascotte.png"
-            alt="Mascotte Wiki Learn"
-            className={styles.mascotImg}
-          />
-        </div>
+      <section className={styles.stage} aria-labelledby="pseudo-heading">
+        <img
+          src="/assets/mascotte.png"
+          alt="Mascotte Wiki Learn"
+          className={styles.mascotImg}
+        />
 
-        <form className={styles.form} onSubmit={handleSubmit} noValidate>
+        <form className={styles.card} onSubmit={handleSubmit} noValidate>
           <h1 id="pseudo-heading" className={styles.title}>
-            Choisis ton pseudo
+            Choisis ton pseudo{'\u00A0'}:
           </h1>
-          <p className={styles.subtitle}>
-            Il sera utilisé pour personnaliser ton profil et suivre ta
-            progression XP.
-          </p>
 
-          <label htmlFor="pseudo-input" className={styles.label}>
-            Ton pseudo d&apos;explorateur
+          <label htmlFor="pseudo-input" className={styles.srOnly}>
+            Entrez votre pseudo
           </label>
           <input
             id="pseudo-input"
             type="text"
             className={styles.input}
-            placeholder="Ex. MarieCurie"
+            placeholder="Entrez votre pseudo"
             autoComplete="nickname"
             maxLength={24}
             required
@@ -67,7 +61,7 @@ export default function PseudoChoice({ onNext }) {
           )}
 
           <button type="submit" className={styles.submitBtn}>
-            Commencer l&apos;aventure
+            Valider
           </button>
         </form>
       </section>

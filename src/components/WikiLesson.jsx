@@ -51,35 +51,29 @@ export default function WikiLesson({ theme, onReady, onBack }) {
 
   return (
     <article className={styles.container} aria-labelledby="lesson-heading">
-      <div className={styles.topBar}>
+      <header className={styles.header}>
         {onBack && (
           <button
             type="button"
-            className={styles.backLink}
+            className={styles.backBtn}
+            aria-label="Retour au choix des thèmes"
             onClick={() => {
               playClick();
               onBack();
             }}
           >
-            ← Retour aux thèmes
+            ← Thèmes
           </button>
         )}
-        <span className={styles.categoryTag}>
-          {themeConfig?.label || theme}
-        </span>
-      </div>
 
-      <div className={styles.articleCard}>
-        <header className={styles.articleHeader}>
-          <p className={styles.sourceNote}>Extrait encyclopédique · Wikipédia</p>
-          <h1 id="lesson-heading" className={styles.articleTitle}>
-            {lesson?.title || themeConfig?.title || theme}
-          </h1>
-          {lesson?.description && (
-            <p className={styles.articleDesc}>{lesson.description}</p>
-          )}
-        </header>
+        <h1 className={styles.brandTitle}>WIKI LEARN</h1>
+        <h2 id="lesson-heading" className={styles.subtitle}>
+          Apprends-en plus sur{'\u00A0'}:{' '}
+          {lesson?.title || themeConfig?.title || theme}
+        </h2>
+      </header>
 
+      <div className={styles.body}>
         {loading && (
           <div
             className={styles.skeletonLayout}
@@ -93,7 +87,6 @@ export default function WikiLesson({ theme, onReady, onBack }) {
               <div className={`${styles.skeletonLine} ${styles.skeletonFull}`} />
               <div className={`${styles.skeletonLine} ${styles.skeletonFull}`} />
               <div className={`${styles.skeletonLine} ${styles.skeletonMed}`} />
-              <div className={`${styles.skeletonLine} ${styles.skeletonFull}`} />
               <div className={`${styles.skeletonLine} ${styles.skeletonShort}`} />
             </div>
           </div>
@@ -130,7 +123,7 @@ export default function WikiLesson({ theme, onReady, onBack }) {
 
         {!loading && !error && (
           <>
-            <div className={styles.articleBody}>
+            <div className={styles.articleContent}>
               {lesson?.thumbnail?.source && (
                 <figure className={styles.figure}>
                   <img
@@ -138,21 +131,16 @@ export default function WikiLesson({ theme, onReady, onBack }) {
                     alt={`Illustration de ${lesson.title}`}
                     className={styles.thumbnail}
                   />
-                  <figcaption className={styles.figcaption}>
-                    {lesson.title}
-                  </figcaption>
                 </figure>
               )}
 
-              <div className={styles.prose}>
-                <p>
-                  {lesson?.extract ||
-                    'Aucun résumé disponible pour cet article.'}
-                </p>
-              </div>
+              <p className={styles.extract}>
+                {lesson?.extract ||
+                  'Aucun résumé disponible pour cet article.'}
+              </p>
             </div>
 
-            <div className={styles.articleFooter}>
+            <div className={styles.sourceRow}>
               <a
                 href={articleUrl}
                 target="_blank"
@@ -166,30 +154,20 @@ export default function WikiLesson({ theme, onReady, onBack }) {
         )}
       </div>
 
-      <footer className={styles.ctaBar}>
-        <div className={styles.ctaInfo}>
-          <img
-            src="/assets/mascotte-reading.gif"
-            alt=""
-            aria-hidden="true"
-            className={styles.miniMascot}
-          />
-          <div>
-            <p className={styles.ctaTitle}>Prêt à tester tes acquis ?</p>
-            <p className={styles.ctaMeta}>
-              {themeConfig?.questions?.length || 5} questions · +50 XP par bonne
-              réponse
-            </p>
-          </div>
-        </div>
-
+      <footer className={styles.footer}>
+        <img
+          src="/assets/mascotte-reading.gif"
+          alt=""
+          aria-hidden="true"
+          className={styles.miniMascot}
+        />
         <button
           type="button"
           className={styles.quizBtn}
           disabled={loading}
           onClick={onReady}
         >
-          Passer au quiz →
+          Passer au quiz
         </button>
       </footer>
     </article>

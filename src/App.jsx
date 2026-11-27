@@ -103,7 +103,6 @@ function ProtectedAppLayout() {
     <>
       <AppShell
         activeSection={activeSection}
-        showRightRail={activeSection !== 'profile'}
         onNavigateThemes={() => navigate('/themes')}
         onNavigateProfile={() => navigate('/profile')}
         onOpenSettings={() => setShowSettings(true)}

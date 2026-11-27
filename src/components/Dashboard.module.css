@@ -1,181 +1,123 @@
 .container {
   display: flex;
   flex-direction: column;
-  gap: var(--space-6);
+  gap: var(--space-8);
+  width: 100%;
 }
 
-.profileCard {
-  background-color: var(--bg-surface);
-  border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-lg);
-  padding: var(--space-6);
-  box-shadow: var(--shadow-sm);
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-5);
-}
-
-.profileTop {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--space-4);
-  flex-wrap: wrap;
-}
-
-.identity {
-  display: flex;
-  align-items: center;
-  gap: var(--space-4);
-}
-
-.avatar {
-  width: 54px;
-  height: 54px;
-  border-radius: 50%;
-  background-color: var(--wiki-blue);
-  color: var(--text-on-accent);
-  font-family: var(--font-serif);
-  font-size: 1.5rem;
-  font-weight: 700;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-}
-
-.kicker {
-  font-size: 0.76rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.07em;
-  color: var(--wiki-blue);
-}
-
-.title {
-  font-size: clamp(1.5rem, 3.6vw, 2rem);
-  font-weight: 700;
+.header {
+  position: relative;
+  text-align: center;
+  padding-bottom: var(--space-4);
+  border-bottom: 1px solid var(--border-subtle);
 }
 
 .backBtn {
-  background: transparent;
-  border: 1px solid var(--border-default);
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 36px;
+  height: 36px;
   border-radius: var(--radius-pill);
-  padding: 7px 14px;
-  font-size: 0.88rem;
-  font-weight: 600;
-  color: var(--text-secondary);
-  transition: background-color 0.15s ease, color 0.15s ease;
+  border: none;
+  background: transparent;
+  color: var(--text-primary);
+  font-size: 1.2rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.15s ease;
 }
 
 .backBtn:hover {
   background-color: var(--bg-hover);
-  color: var(--text-primary);
 }
 
-.statsRow {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: var(--space-3);
-}
-
-.statBox {
-  background-color: var(--bg-surface-subtle);
-  border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-md);
-  padding: var(--space-3) var(--space-4);
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-}
-
-.statValue {
+.brandTitle {
   font-family: var(--font-serif);
-  font-size: clamp(1.1rem, 2.5vw, 1.35rem);
+  font-size: clamp(1.65rem, 5vw, 2.05rem);
   font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
   color: var(--text-primary);
-  font-variant-numeric: tabular-nums;
 }
 
-.statLabel {
-  font-size: 0.78rem;
-  color: var(--text-secondary);
+.subtitle {
+  margin-top: 6px;
+  font-family: var(--font-serif);
+  font-size: 1.12rem;
+  color: var(--text-primary);
 }
 
-.themesList {
+.badgeCount {
+  margin-top: 4px;
+  font-size: 0.86rem;
+  color: var(--text-muted);
+}
+
+.sections {
   display: flex;
   flex-direction: column;
-  gap: var(--space-6);
+  gap: var(--space-8);
 }
 
-.themeSection {
-  background-color: var(--bg-surface);
-  border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-lg);
-  padding: var(--space-5);
-  box-shadow: var(--shadow-sm);
+.categorySection {
   display: flex;
   flex-direction: column;
   gap: var(--space-4);
 }
 
-.sectionHeader {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: var(--space-3);
-  flex-wrap: wrap;
-}
-
-.sectionTitle {
-  font-size: 1.35rem;
+.categoryTitle {
+  font-family: var(--font-serif);
+  font-size: 1.4rem;
   font-weight: 700;
+  color: var(--wiki-link);
+  text-align: left;
+  padding-bottom: 8px;
+  border-bottom: 2px solid var(--border-subtle);
 }
 
-.sectionTopic {
-  font-size: 0.88rem;
-  color: var(--text-secondary);
-}
-
-.sectionXp {
-  font-size: 0.88rem;
-  font-weight: 700;
-  color: var(--wiki-blue);
-  font-variant-numeric: tabular-nums;
-}
-
-.progressTrack {
-  width: 100%;
-  height: 7px;
-  border-radius: var(--radius-pill);
-  background-color: var(--bg-surface-subtle);
-  overflow: hidden;
-}
-
-.progressFill {
-  height: 100%;
-  background-color: var(--wiki-blue);
-  border-radius: var(--radius-pill);
-  transition: width 0.3s ease;
-}
-
-.badgeGrid {
+.mascotGrid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
-  gap: var(--space-3);
+  gap: 14px;
 }
 
-.badgeCard {
-  border-radius: var(--radius-md);
-  padding: var(--space-4) var(--space-3);
+.mascotCard {
+  background-color: var(--bg-surface-subtle);
+  padding: 14px 10px;
+  border-radius: 12px;
+  border: 2px solid transparent;
   display: flex;
   flex-direction: column;
   align-items: center;
   text-align: center;
-  gap: var(--space-2);
-  border: 1.5px solid var(--border-subtle);
-  background-color: var(--bg-surface-subtle);
-  transition: transform 0.15s ease, border-color 0.15s ease;
+  gap: 6px;
+  transition: transform 0.16s ease;
+}
+
+.mascotImg {
+  width: 76px;
+  height: 76px;
+  object-fit: contain;
+}
+
+.badgeName {
+  font-family: var(--font-serif);
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.badgeXp {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--text-secondary);
+}
+
+.locked {
+  opacity: 0.48;
+  filter: grayscale(100%);
 }
 
 .unlocked {
@@ -183,61 +125,23 @@
   background-color: var(--success-bg);
 }
 
+.unlocked .badgeXp {
+  color: var(--success-text);
+}
+
 .unlocked:hover {
   transform: translateY(-2px);
 }
 
-.locked {
-  opacity: 0.62;
-}
-
-.locked .badgeImg {
-  filter: grayscale(100%);
-  opacity: 0.65;
-}
-
-.badgeStatus {
-  font-size: 0.72rem;
-  font-weight: 700;
-  color: var(--text-secondary);
-}
-
-.unlocked .badgeStatus {
-  color: var(--success-text);
-}
-
-.badgeImg {
-  width: 78px;
-  height: 78px;
-  object-fit: contain;
-}
-
-.badgeName {
-  font-family: var(--font-serif);
-  font-size: 0.94rem;
-  font-weight: 700;
-  color: var(--text-primary);
-}
-
-.badgeXp {
-  font-size: 0.78rem;
-  font-weight: 700;
-  color: var(--text-secondary);
-}
-
-@media (max-width: 479px) {
-  .statsRow {
-    grid-template-columns: 1fr;
-  }
-}
-
 @media (min-width: 640px) {
-  .themeSection {
-    padding: var(--space-6);
-  }
-
-  .badgeGrid {
+  .mascotGrid {
     grid-template-columns: repeat(3, 1fr);
-    gap: var(--space-4);
+    gap: 16px;
+  }
+}
+
+@media (min-width: 900px) {
+  .mascotGrid {
+    grid-template-columns: repeat(6, 1fr);
   }
 }

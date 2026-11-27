@@ -73,65 +73,37 @@ export default function SettingsModal({ isOpen, onClose, onReset }) {
           </button>
         </div>
 
-        <div className={styles.section}>
-          <h3 className={styles.sectionLabel}>Audio</h3>
+        <button
+          type="button"
+          className={`${styles.toggleBtn} ${isMusicMuted ? styles.muted : styles.active}`}
+          aria-pressed={!isMusicMuted}
+          onClick={toggleMusic}
+        >
+          {isMusicMuted ? '🔈 Musique : OFF' : '🔊 Musique : ON'}
+        </button>
 
-          <button
-            type="button"
-            className={`${styles.settingRow} ${isMusicMuted ? styles.rowMuted : styles.rowActive}`}
-            aria-pressed={!isMusicMuted}
-            onClick={toggleMusic}
-          >
-            <span className={styles.rowText}>
-              <span aria-hidden="true">{isMusicMuted ? '🔈' : '🔊'}</span>
-              <span>Musique d&apos;ambiance</span>
-            </span>
-            <span className={styles.statusPill}>
-              {isMusicMuted ? 'OFF' : 'ON'}
-            </span>
-          </button>
+        <button
+          type="button"
+          className={`${styles.toggleBtn} ${isSfxMuted ? styles.muted : styles.active}`}
+          aria-pressed={!isSfxMuted}
+          onClick={toggleSfx}
+        >
+          {isSfxMuted ? '🔈 Effets Sonores : OFF' : '🔊 Effets Sonores : ON'}
+        </button>
 
-          <button
-            type="button"
-            className={`${styles.settingRow} ${isSfxMuted ? styles.rowMuted : styles.rowActive}`}
-            aria-pressed={!isSfxMuted}
-            onClick={toggleSfx}
-          >
-            <span className={styles.rowText}>
-              <span aria-hidden="true">{isSfxMuted ? '🔕' : '🔔'}</span>
-              <span>Effets sonores</span>
-            </span>
-            <span className={styles.statusPill}>
-              {isSfxMuted ? 'OFF' : 'ON'}
-            </span>
-          </button>
-        </div>
+        <button
+          type="button"
+          className={styles.themeBtn}
+          aria-pressed={isDark}
+          onClick={() => {
+            playClick();
+            toggleTheme();
+          }}
+        >
+          {isDark ? '🌙 Apparence : Sombre' : '☀️ Apparence : Clair'}
+        </button>
 
-        <div className={styles.section}>
-          <h3 className={styles.sectionLabel}>Apparence</h3>
-
-          <button
-            type="button"
-            className={styles.settingRow}
-            aria-pressed={isDark}
-            onClick={() => {
-              playClick();
-              toggleTheme();
-            }}
-          >
-            <span className={styles.rowText}>
-              <span aria-hidden="true">{isDark ? '🌙' : '☀️'}</span>
-              <span>Thème Wikimedia</span>
-            </span>
-            <span className={styles.themePill}>
-              {isDark ? 'Sombre' : 'Clair'}
-            </span>
-          </button>
-        </div>
-
-        <div className={styles.dangerZone}>
-          <h3 className={styles.sectionLabel}>Progression</h3>
-
+        <div className={styles.resetZone}>
           {!confirmReset ? (
             <button
               type="button"
@@ -146,7 +118,7 @@ export default function SettingsModal({ isOpen, onClose, onReset }) {
           ) : (
             <div className={styles.confirmBox} role="alert">
               <p className={styles.confirmText}>
-                Supprimer ton pseudo et remettre tout ton XP à zéro ?
+                Effacer ton pseudo et remettre tout ton XP à zéro{'\u00A0'}?
               </p>
               <div className={styles.confirmActions}>
                 <button
@@ -176,7 +148,7 @@ export default function SettingsModal({ isOpen, onClose, onReset }) {
 
         <button
           type="button"
-          className={styles.doneBtn}
+          className={styles.closeBtn}
           onClick={handleClose}
         >
           Fermer

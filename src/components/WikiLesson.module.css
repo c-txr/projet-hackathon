@@ -1,88 +1,67 @@
 .container {
   display: flex;
   flex-direction: column;
-  gap: var(--space-5);
+  gap: var(--space-6);
 }
 
-.topBar {
-  display: flex;
+.header {
+  position: relative;
+  text-align: center;
+  padding-bottom: var(--space-4);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.backBtn {
+  display: inline-flex;
   align-items: center;
-  justify-content: space-between;
-  gap: var(--space-3);
-}
-
-.backLink {
   background: transparent;
-  border: 1px solid var(--border-default);
-  border-radius: var(--radius-pill);
-  padding: 7px 14px;
-  font-size: 0.88rem;
+  border: none;
+  padding: 4px 0;
+  margin-bottom: var(--space-2);
+  font-size: 0.9rem;
   font-weight: 600;
-  color: var(--text-secondary);
-  transition: background-color 0.15s ease, color 0.15s ease;
+  color: var(--wiki-link);
 }
 
-.backLink:hover {
-  background-color: var(--bg-hover);
+.backBtn:hover {
+  text-decoration: underline;
+}
+
+.brandTitle {
+  font-family: var(--font-serif);
+  font-size: clamp(1.65rem, 5vw, 2rem);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
   color: var(--text-primary);
 }
 
-.categoryTag {
-  font-size: 0.78rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  color: var(--wiki-blue);
-  background-color: var(--wiki-blue-soft);
-  border: 1px solid var(--wiki-blue-border);
-  padding: 5px 12px;
-  border-radius: var(--radius-pill);
-}
-
-.articleCard {
-  background-color: var(--bg-surface);
-  border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-lg);
-  padding: var(--space-6);
-  box-shadow: var(--shadow-sm);
-}
-
-.articleHeader {
-  padding-bottom: var(--space-4);
-  margin-bottom: var(--space-5);
-  border-bottom: 1px solid var(--border-default);
-}
-
-.sourceNote {
-  font-size: 0.78rem;
-  color: var(--text-muted);
-  margin-bottom: var(--space-2);
-}
-
-.articleTitle {
-  font-size: clamp(1.65rem, 4vw, 2.25rem);
-  font-weight: 700;
-}
-
-.articleDesc {
+.subtitle {
   margin-top: var(--space-2);
-  font-size: 0.95rem;
-  font-style: italic;
+  font-family: var(--font-serif);
+  font-size: clamp(1.08rem, 3.2vw, 1.3rem);
+  font-weight: 400;
   color: var(--text-secondary);
 }
 
-/* Skeleton UI */
+.body {
+  width: 100%;
+  max-width: 66ch;
+  margin: 0 auto;
+}
+
+/* Skeleton UI discret sur fond papier */
 .skeletonLayout {
   display: flex;
   flex-direction: column;
+  align-items: center;
   gap: var(--space-5);
 }
 
 .skeletonMedia {
-  align-self: center;
-  width: 200px;
-  height: 150px;
-  border-radius: var(--radius-md);
+  width: 180px;
+  height: 140px;
+  border-radius: var(--radius-sm);
   background: linear-gradient(
     90deg,
     var(--bg-surface-subtle) 25%,
@@ -94,7 +73,7 @@
 }
 
 .skeletonLines {
-  flex: 1;
+  width: 100%;
   display: flex;
   flex-direction: column;
   gap: var(--space-3);
@@ -122,11 +101,11 @@
 }
 
 .skeletonMed {
-  width: 72%;
+  width: 74%;
 }
 
 .skeletonShort {
-  width: 48%;
+  width: 52%;
 }
 
 @keyframes shimmer {
@@ -138,20 +117,21 @@
   }
 }
 
-/* Error state */
 .errorBox {
   padding: var(--space-5);
   border-radius: var(--radius-md);
   background-color: var(--error-bg);
   border: 1px solid var(--error);
+  text-align: center;
   display: flex;
   flex-direction: column;
+  align-items: center;
   gap: var(--space-3);
 }
 
 .errorTitle {
   font-family: var(--font-serif);
-  font-size: 1.08rem;
+  font-size: 1.05rem;
   font-weight: 700;
   color: var(--error-text);
 }
@@ -159,81 +139,70 @@
 .errorText {
   font-size: 0.94rem;
   color: var(--text-primary);
-  line-height: 1.55;
 }
 
 .errorActions {
   display: flex;
   flex-wrap: wrap;
+  justify-content: center;
   align-items: center;
   gap: var(--space-4);
-  margin-top: var(--space-1);
 }
 
 .retryBtn {
-  padding: 9px 18px;
+  padding: 9px 22px;
   border-radius: var(--radius-pill);
-  border: none;
+  border: 1px solid var(--border-ink);
   background-color: var(--wiki-blue);
   color: var(--text-on-accent);
-  font-size: 0.9rem;
+  font-family: var(--font-serif);
+  font-size: 0.95rem;
   font-weight: 700;
-  transition: background-color 0.15s ease;
 }
 
 .retryBtn:hover {
   background-color: var(--wiki-blue-hover);
 }
 
-.articleBody {
+.articleContent {
   display: flex;
   flex-direction: column;
+  align-items: center;
   gap: var(--space-5);
 }
 
 .figure {
-  align-self: center;
-  padding: var(--space-2);
-  background-color: var(--bg-surface-subtle);
+  padding: 6px;
   border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-md);
-  max-width: 240px;
+  border-radius: var(--radius-sm);
+  background-color: var(--bg-surface);
 }
 
 .thumbnail {
-  width: 100%;
+  max-width: 210px;
+  max-height: 220px;
+  width: auto;
   height: auto;
-  border-radius: var(--radius-sm);
-  object-fit: cover;
+  object-fit: contain;
 }
 
-.figcaption {
-  margin-top: var(--space-2);
-  font-size: 0.8rem;
-  color: var(--text-secondary);
+.extract {
+  font-family: var(--font-serif);
+  font-size: clamp(1rem, 2.8vw, 1.08rem);
+  line-height: 1.72;
+  color: var(--text-primary);
+  text-align: left;
+}
+
+.sourceRow {
+  margin-top: var(--space-5);
   text-align: center;
 }
 
-.prose {
-  font-size: 1.04rem;
-  line-height: 1.72;
-  color: var(--text-primary);
-  max-width: 68ch;
-}
-
-.articleFooter {
-  margin-top: var(--space-5);
-  padding-top: var(--space-4);
-  border-top: 1px solid var(--border-subtle);
-}
-
 .externalLink {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
   font-size: 0.88rem;
   font-weight: 600;
-  color: var(--wiki-blue);
+  color: var(--wiki-link);
   text-decoration: none;
 }
 
@@ -241,60 +210,41 @@
   text-decoration: underline;
 }
 
-.ctaBar {
-  background-color: var(--bg-surface);
-  border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-lg);
-  padding: var(--space-5);
-  box-shadow: var(--shadow-sm);
+.footer {
   display: flex;
   flex-direction: column;
-  gap: var(--space-4);
-  align-items: stretch;
-}
-
-.ctaInfo {
-  display: flex;
   align-items: center;
-  gap: var(--space-4);
+  gap: var(--space-3);
+  margin-top: var(--space-2);
 }
 
 .miniMascot {
-  width: 64px;
-  height: 64px;
+  width: 84px;
+  height: auto;
   object-fit: contain;
-  flex-shrink: 0;
-}
-
-.ctaTitle {
-  font-family: var(--font-serif);
-  font-size: 1.1rem;
-  font-weight: 700;
-  color: var(--text-primary);
-}
-
-.ctaMeta {
-  font-size: 0.88rem;
-  color: var(--text-secondary);
-  margin-top: 2px;
 }
 
 .quizBtn {
-  padding: 13px 28px;
-  border-radius: var(--radius-pill);
-  border: none;
   background-color: var(--wiki-blue);
   color: var(--text-on-accent);
   font-family: var(--font-serif);
-  font-size: 1.05rem;
-  font-weight: 700;
+  font-size: 1.2rem;
+  padding: 13px 40px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-ink);
+  box-shadow: 0 4px 0 var(--wiki-blue-shadow);
   white-space: nowrap;
-  transition: background-color 0.15s ease, transform 0.15s ease;
+  transition: transform 0.15s ease, background-color 0.15s ease;
 }
 
 .quizBtn:hover:not(:disabled) {
   background-color: var(--wiki-blue-hover);
-  transform: translateY(-1px);
+  transform: scale(1.03);
+}
+
+.quizBtn:active:not(:disabled) {
+  transform: translateY(2px);
+  box-shadow: 0 2px 0 var(--wiki-blue-shadow);
 }
 
 .quizBtn:disabled {
@@ -302,8 +252,11 @@
 }
 
 @media (min-width: 768px) {
-  .articleCard {
-    padding: var(--space-8);
+  .backBtn {
+    position: absolute;
+    left: 0;
+    top: 4px;
+    margin-bottom: 0;
   }
 
   .skeletonLayout {
@@ -311,17 +264,11 @@
     align-items: flex-start;
   }
 
-  .skeletonMedia {
-    flex-shrink: 0;
-    width: 210px;
-    height: 160px;
-  }
-
-  .articleBody {
+  .articleContent {
     display: block;
   }
 
-  .articleBody::after {
+  .articleContent::after {
     content: '';
     display: block;
     clear: both;
@@ -329,14 +276,10 @@
 
   .figure {
     float: right;
-    margin: 0 0 var(--space-4) var(--space-6);
-    width: 220px;
+    margin: 4px 0 var(--space-4) var(--space-6);
   }
 
-  .ctaBar {
-    flex-direction: row;
-    align-items: center;
-    justify-content: space-between;
-    padding: var(--space-5) var(--space-6);
+  .sourceRow {
+    text-align: left;
   }
 }
