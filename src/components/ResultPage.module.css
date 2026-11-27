@@ -1,0 +1,160 @@
+.container {
+  display: flex;
+  justify-content: center;
+}
+
+.card {
+  width: 100%;
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-xl);
+  padding: var(--space-8) var(--space-6);
+  box-shadow: var(--shadow-md);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: var(--space-6);
+}
+
+.header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.categoryTag {
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--wiki-blue);
+  background-color: var(--wiki-blue-soft);
+  border: 1px solid var(--wiki-blue-border);
+  padding: 5px 12px;
+  border-radius: var(--radius-pill);
+}
+
+.title {
+  font-size: clamp(1.8rem, 4.2vw, 2.35rem);
+  font-weight: 700;
+}
+
+.subtitle {
+  font-size: 0.96rem;
+  color: var(--text-secondary);
+}
+
+.mascotStage {
+  position: relative;
+  width: 210px;
+  height: 210px;
+  border-radius: 50%;
+  background-color: var(--bg-surface-subtle);
+  border: 2px solid var(--border-subtle);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-5);
+}
+
+.xpBadge {
+  position: absolute;
+  top: 4px;
+  right: -6px;
+  padding: 6px 14px;
+  border-radius: var(--radius-pill);
+  background-color: var(--xp-gold-bg);
+  border: 2px solid var(--xp-gold-border);
+  color: var(--xp-gold);
+  font-weight: 800;
+  font-size: 1rem;
+  box-shadow: var(--shadow-sm);
+  transform: rotate(4deg);
+}
+
+.mascotImg {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.badgeDetails {
+  max-width: 50ch;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.badgeEyebrow {
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+}
+
+.badgeName {
+  font-size: clamp(1.35rem, 3.2vw, 1.7rem);
+  font-weight: 700;
+  color: var(--wiki-blue);
+}
+
+.message {
+  font-size: 1rem;
+  line-height: 1.65;
+  color: var(--text-secondary);
+}
+
+.actions {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  justify-content: center;
+  margin-top: var(--space-2);
+}
+
+.primaryBtn {
+  padding: 13px 28px;
+  border-radius: var(--radius-pill);
+  border: none;
+  background-color: var(--wiki-blue);
+  color: var(--text-on-accent);
+  font-family: var(--font-serif);
+  font-size: 1.04rem;
+  font-weight: 700;
+  transition: background-color 0.15s ease, transform 0.12s ease;
+}
+
+.primaryBtn:hover {
+  background-color: var(--wiki-blue-hover);
+  transform: translateY(-1px);
+}
+
+.secondaryBtn {
+  padding: 12px 24px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-default);
+  background-color: var(--bg-surface);
+  color: var(--text-primary);
+  font-size: 0.96rem;
+  font-weight: 600;
+  transition: background-color 0.15s ease;
+}
+
+.secondaryBtn:hover {
+  background-color: var(--bg-hover);
+}
+
+@media (min-width: 640px) {
+  .card {
+    padding: var(--space-10);
+  }
+
+  .actions {
+    flex-direction: row;
+    width: auto;
+  }
+}

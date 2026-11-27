@@ -1,0 +1,132 @@
+:root {
+  color-scheme: light;
+
+  /* Surfaces Wikimedia (clair) */
+  --bg-page: #f8f9fa;
+  --bg-surface: #ffffff;
+  --bg-surface-subtle: #f1f3f5;
+  --bg-surface-elevated: #ffffff;
+  --bg-hover: #eaecf0;
+
+  /* Textes */
+  --text-primary: #202122;
+  --text-secondary: #54595d;
+  --text-muted: #72777d;
+  --text-on-accent: #ffffff;
+
+  /* Bordures */
+  --border-subtle: #eaecf0;
+  --border-default: #c8ccd1;
+  --border-strong: #a2a9b1;
+
+  /* Accent Wikimedia */
+  --wiki-blue: #3366cc;
+  --wiki-blue-hover: #2a4b8d;
+  --wiki-blue-active: #1f3c73;
+  --wiki-blue-soft: #eaf3ff;
+  --wiki-blue-border: #a3c2f5;
+
+  /* Sémantique */
+  --success: #00af89;
+  --success-strong: #14866d;
+  --success-bg: #e6f7f3;
+  --success-text: #0c5c4b;
+
+  --error: #d33333;
+  --error-strong: #b32424;
+  --error-bg: #fee7e6;
+  --error-text: #8c1a1a;
+
+  --xp-gold: #b87d00;
+  --xp-gold-bg: #fef6e7;
+  --xp-gold-border: #edab00;
+
+  --overlay-bg: rgba(32, 33, 34, 0.56);
+
+  /* Typographie */
+  --font-serif: 'Georgia', 'Linux Libertine', 'Times New Roman', serif;
+  --font-sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto,
+    'Helvetica Neue', Arial, sans-serif;
+
+  /* Échelle d'espacement */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+
+  /* Rayons */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 18px;
+  --radius-xl: 24px;
+  --radius-pill: 9999px;
+
+  /* Ombres éditoriales subtiles */
+  --shadow-sm: 0 1px 3px rgba(32, 33, 34, 0.06);
+  --shadow-md: 0 6px 20px rgba(32, 33, 34, 0.08);
+  --shadow-lg: 0 16px 40px rgba(32, 33, 34, 0.16);
+
+  /* Dimensions Layout */
+  --sidebar-width: 248px;
+  --rail-width: 288px;
+  --content-max-width: 800px;
+  --bottom-bar-height: 68px;
+
+  /* Z-index */
+  --z-nav: 40;
+  --z-modal: 100;
+}
+
+[data-theme='dark'] {
+  color-scheme: dark;
+
+  /* Surfaces Wikimedia (sombre ardoise/anthracite, sans noir pur) */
+  --bg-page: #101418;
+  --bg-surface: #161b22;
+  --bg-surface-subtle: #202122;
+  --bg-surface-elevated: #1c222b;
+  --bg-hover: #272e38;
+
+  /* Textes WCAG AA+ */
+  --text-primary: #eaecf0;
+  --text-secondary: #b4bac2;
+  --text-muted: #8b949e;
+  --text-on-accent: #101418;
+
+  /* Bordures */
+  --border-subtle: #272e38;
+  --border-default: #363e4a;
+  --border-strong: #54595d;
+
+  /* Accent Wikimedia contrasté */
+  --wiki-blue: #88a3e8;
+  --wiki-blue-hover: #a4baf0;
+  --wiki-blue-active: #6e8ddd;
+  --wiki-blue-soft: rgba(136, 163, 232, 0.14);
+  --wiki-blue-border: rgba(136, 163, 232, 0.36);
+
+  /* Sémantique sombre */
+  --success: #2cb696;
+  --success-strong: #1e9e80;
+  --success-bg: rgba(44, 182, 150, 0.16);
+  --success-text: #83e6cf;
+
+  --error: #f27474;
+  --error-strong: #df5454;
+  --error-bg: rgba(242, 116, 116, 0.16);
+  --error-text: #ffb4b4;
+
+  --xp-gold: #f0c040;
+  --xp-gold-bg: rgba(240, 192, 64, 0.14);
+  --xp-gold-border: rgba(240, 192, 64, 0.42);
+
+  --overlay-bg: rgba(16, 20, 24, 0.76);
+
+  --shadow-sm: 0 1px 3px rgba(16, 20, 24, 0.32);
+  --shadow-md: 0 8px 24px rgba(16, 20, 24, 0.4);
+  --shadow-lg: 0 18px 44px rgba(16, 20, 24, 0.56);
+}

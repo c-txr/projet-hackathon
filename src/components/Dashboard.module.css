@@ -1,0 +1,243 @@
+.container {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+}
+
+.profileCard {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: var(--space-6);
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+}
+
+.profileTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  flex-wrap: wrap;
+}
+
+.identity {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+.avatar {
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  background-color: var(--wiki-blue);
+  color: var(--text-on-accent);
+  font-family: var(--font-serif);
+  font-size: 1.5rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.kicker {
+  font-size: 0.76rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: var(--wiki-blue);
+}
+
+.title {
+  font-size: clamp(1.5rem, 3.6vw, 2rem);
+  font-weight: 700;
+}
+
+.backBtn {
+  background: transparent;
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-pill);
+  padding: 7px 14px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.backBtn:hover {
+  background-color: var(--bg-hover);
+  color: var(--text-primary);
+}
+
+.statsRow {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-3);
+}
+
+.statBox {
+  background-color: var(--bg-surface-subtle);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: var(--space-3) var(--space-4);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.statValue {
+  font-family: var(--font-serif);
+  font-size: clamp(1.1rem, 2.5vw, 1.35rem);
+  font-weight: 700;
+  color: var(--text-primary);
+  font-variant-numeric: tabular-nums;
+}
+
+.statLabel {
+  font-size: 0.78rem;
+  color: var(--text-secondary);
+}
+
+.themesList {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+}
+
+.themeSection {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: var(--space-5);
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.sectionHeader {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-3);
+  flex-wrap: wrap;
+}
+
+.sectionTitle {
+  font-size: 1.35rem;
+  font-weight: 700;
+}
+
+.sectionTopic {
+  font-size: 0.88rem;
+  color: var(--text-secondary);
+}
+
+.sectionXp {
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--wiki-blue);
+  font-variant-numeric: tabular-nums;
+}
+
+.progressTrack {
+  width: 100%;
+  height: 7px;
+  border-radius: var(--radius-pill);
+  background-color: var(--bg-surface-subtle);
+  overflow: hidden;
+}
+
+.progressFill {
+  height: 100%;
+  background-color: var(--wiki-blue);
+  border-radius: var(--radius-pill);
+  transition: width 0.3s ease;
+}
+
+.badgeGrid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--space-3);
+}
+
+.badgeCard {
+  border-radius: var(--radius-md);
+  padding: var(--space-4) var(--space-3);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: var(--space-2);
+  border: 1.5px solid var(--border-subtle);
+  background-color: var(--bg-surface-subtle);
+  transition: transform 0.15s ease, border-color 0.15s ease;
+}
+
+.unlocked {
+  border-color: var(--success);
+  background-color: var(--success-bg);
+}
+
+.unlocked:hover {
+  transform: translateY(-2px);
+}
+
+.locked {
+  opacity: 0.62;
+}
+
+.locked .badgeImg {
+  filter: grayscale(100%);
+  opacity: 0.65;
+}
+
+.badgeStatus {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--text-secondary);
+}
+
+.unlocked .badgeStatus {
+  color: var(--success-text);
+}
+
+.badgeImg {
+  width: 78px;
+  height: 78px;
+  object-fit: contain;
+}
+
+.badgeName {
+  font-family: var(--font-serif);
+  font-size: 0.94rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.badgeXp {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--text-secondary);
+}
+
+@media (max-width: 479px) {
+  .statsRow {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (min-width: 640px) {
+  .themeSection {
+    padding: var(--space-6);
+  }
+
+  .badgeGrid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--space-4);
+  }
+}

@@ -1,151 +1,255 @@
-import { useState, useRef, useEffect } from 'react';
+import { useState, useRef, useEffect, useCallback } from 'react';
 import { getThemeById } from '../data/themesConfig';
 import { useSound } from '../context/soundStore';
-import './Quiz.css';
+import styles from './Quiz.module.css';
 
-export default function Quiz({ questions, category, title, onFinish, onQuit }) {
+export default function Quiz({
+  questions,
+  category,
+  title,
+  onFinish,
+  onQuit,
+  isSettingsOpen = false,
+}) {
   const { playClick, playSuccess, playError, playWin } = useSound();
 
   const [index, setIndex] = useState(0);
   const [score, setScore] = useState(0);
-  const [mood, setMood] = useState('neutre');
   const [selectedAnswer, setSelectedAnswer] = useState(null);
-  const [showXP, setShowXP] = useState(false);
 
-  const timersRef = useRef([]);
-
-  useEffect(() => {
-    const activeTimers = timersRef.current;
-    return () => {
-      activeTimers.forEach((id) => clearTimeout(id));
-      activeTimers.length = 0;
-    };
-  }, []);
+  const nextButtonRef = useRef(null);
 
   const themeConfig = getThemeById(category);
-  const progressWidth = ((index + 1) / questions.length) * 100;
   const currentQ = questions[index];
+  const isAnswered = selectedAnswer !== null;
+  const isCorrectAnswer = isAnswered && selectedAnswer === currentQ.correct;
+  const isLastQuestion = index + 1 >= questions.length;
+  const mood = !isAnswered ? 'idle' : isCorrectAnswer ? 'success' : 'error';
+  const progressPercent = Math.round(((index + 1) / questions.length) * 100);
 
-  const handleAnswer = (selectedIndex) => {
-    if (selectedAnswer !== null) return;
+  const handleAnswer = useCallback(
+    (selectedIndex) => {
+      if (selectedAnswer !== null) return;
+      setSelectedAnswer(selectedIndex);
 
-    setSelectedAnswer(selectedIndex);
-    const isCorrect = selectedIndex === currentQ.correct;
-    const pointsGagnes = isCorrect ? 50 : 0;
-    const nextScore = score + pointsGagnes;
-
-    if (isCorrect) {
-      playSuccess();
-      setMood('success');
-      setScore(nextScore);
-      setShowXP(true);
-    } else {
-      playError();
-      setMood('error');
-    }
-
-    const timerId = setTimeout(() => {
-      setSelectedAnswer(null);
-      setMood('idle');
-      setShowXP(false);
-
-      if (index + 1 < questions.length) {
-        setIndex((prev) => prev + 1);
+      if (selectedIndex === currentQ.correct) {
+        playSuccess();
+        setScore((prev) => prev + 50);
       } else {
-        playWin();
-        onFinish(nextScore);
+        playError();
       }
-    }, 1500);
-    timersRef.current.push(timerId);
-  };
+    },
+    [selectedAnswer, currentQ.correct, playSuccess, playError]
+  );
+
+  const handleNext = useCallback(() => {
+    if (selectedAnswer === null) return;
+
+    if (!isLastQuestion) {
+      playClick();
+      setSelectedAnswer(null);
+      setIndex((prev) => prev + 1);
+    } else {
+      playWin();
+      onFinish(score);
+    }
+  }, [selectedAnswer, isLastQuestion, playClick, playWin, onFinish, score]);
 
   const handleQuit = () => {
     playClick();
-    const timerId = setTimeout(() => {
-      onQuit();
-    }, 250);
-    timersRef.current.push(timerId);
+    onQuit();
   };
 
+  useEffect(() => {
+    if (isAnswered) {
+      nextButtonRef.current?.focus();
+    }
+  }, [isAnswered]);
+
+  useEffect(() => {
+    if (isSettingsOpen) return undefined;
+
+    const handleKeyDown = (event) => {
+      if (event.ctrlKey || event.metaKey || event.altKey) return;
+
+      const tag = event.target?.tagName;
+      if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+
+      if (selectedAnswer === null) {
+        if (event.key >= '1' && event.key <= '4') {
+          const optionIndex = Number(event.key) - 1;
+          if (optionIndex < currentQ.options.length) {
+            event.preventDefault();
+            handleAnswer(optionIndex);
+          }
+        }
+      } else if (event.key === 'Enter') {
+        event.preventDefault();
+        handleNext();
+      }
+    };
+
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [
+    isSettingsOpen,
+    selectedAnswer,
+    currentQ.options.length,
+    handleAnswer,
+    handleNext,
+  ]);
+
   return (
-    <div className="screen-content">
-      <header style={{ position: 'relative', width: '100%' }}>
+    <section className={styles.container} aria-labelledby="quiz-question-title">
+      <header className={styles.topBar}>
         <button
           type="button"
-          aria-label="Quitter le quiz"
+          className={styles.quitBtn}
+          aria-label="Quitter le quiz et revenir aux thèmes"
           onClick={handleQuit}
-          style={{
-            position: 'absolute',
-            left: '0',
-            top: '0',
-            background: 'none',
-            border: 'none',
-            fontSize: '1.5rem',
-            cursor: 'pointer',
-            zIndex: 50,
-          }}
         >
-          ✖️
+          ✕ Quitter
         </button>
-        <h1 className="main-title">WIKI LEARN</h1>
-        <h2 className="subtitle" style={{ textTransform: 'capitalize' }}>
-          {themeConfig?.label || category} : {title}
-        </h2>
+
+        <div className={styles.metaGroup}>
+          <span className={styles.stepPill}>
+            Question {index + 1} / {questions.length}
+          </span>
+          <span className={styles.scorePill}>{score} XP</span>
+        </div>
       </header>
 
-      <div className="visual-container">
-        <img
-          loading="lazy"
-          src={themeConfig?.quizImage || '/assets/mascotte.png'}
-          alt={themeConfig?.quizImageAlt || title}
-          className="main-img"
-        />
-
-        <img
-          src={
-            mood === 'success'
-              ? '/assets/mascotte-cheerleader.png'
-              : mood === 'error'
-                ? '/assets/cheerleader-sad.png'
-                : '/assets/teaching.png'
-          }
-          alt="Wiki Mascotte"
-          className={`mascot ${mood}`}
+      <div
+        className={styles.progressTrack}
+        role="progressbar"
+        aria-label="Progression du quiz"
+        aria-valuenow={index + 1}
+        aria-valuemin={1}
+        aria-valuemax={questions.length}
+      >
+        <div
+          className={styles.progressFill}
+          style={{ width: `${progressPercent}%` }}
         />
       </div>
 
-      <h2 className="question">{currentQ.question}</h2>
-
-      <div className="answers-container">
-        {currentQ.options.map((option, i) => {
-          let buttonClass = '';
-          if (selectedAnswer !== null) {
-            if (i === currentQ.correct) {
-              buttonClass = 'correct';
-            } else if (i === selectedAnswer) {
-              buttonClass = 'incorrect';
-            }
-          }
-          return (
-            <button
-              type="button"
-              key={i}
-              className={`answer-btn ${buttonClass}`}
-              onClick={() => handleAnswer(i)}
-              disabled={selectedAnswer !== null}
-            >
-              {option}
-            </button>
-          );
-        })}
-        {showXP && <div className="xp-bonus">+50 XP !</div>}
-        <div className="progress-container">
-          <div
-            className="progress-bar"
-            style={{ width: `${progressWidth}%` }}
-          ></div>
+      <div className={styles.quizCard}>
+        <div className={styles.cardHeader}>
+          <p className={styles.themeHeading}>
+            {themeConfig?.label || category} · {title}
+          </p>
         </div>
+
+        <div className={styles.visualBanner}>
+          <img
+            loading="lazy"
+            src={themeConfig?.quizImage || '/assets/mascotte.png'}
+            alt={themeConfig?.quizImageAlt || title}
+            className={styles.bannerImg}
+          />
+
+          <div className={`${styles.mascotBadge} ${styles[mood]}`}>
+            <img
+              src={
+                mood === 'success'
+                  ? '/assets/mascotte-cheerleader.png'
+                  : mood === 'error'
+                    ? '/assets/cheerleader-sad.png'
+                    : '/assets/teaching.png'
+              }
+              alt=""
+              aria-hidden="true"
+              className={styles.mascotImg}
+            />
+          </div>
+
+          {isCorrectAnswer && (
+            <span className={styles.xpFloat} aria-hidden="true">
+              +50 XP !
+            </span>
+          )}
+        </div>
+
+        <h1 id="quiz-question-title" className={styles.question}>
+          {currentQ.question}
+        </h1>
+
+        <div
+          className={styles.answersGrid}
+          role="group"
+          aria-label="Choix de réponses"
+        >
+          {currentQ.options.map((option, i) => {
+            let stateClass = '';
+            let statusIcon = null;
+
+            if (isAnswered) {
+              if (i === currentQ.correct) {
+                stateClass = styles.answerCorrect;
+                statusIcon = '✓';
+              } else if (i === selectedAnswer) {
+                stateClass = styles.answerIncorrect;
+                statusIcon = '✕';
+              } else {
+                stateClass = styles.answerDimmed;
+              }
+            }
+
+            return (
+              <button
+                key={i}
+                type="button"
+                className={`${styles.answerBtn} ${stateClass}`}
+                onClick={() => handleAnswer(i)}
+                disabled={isAnswered}
+              >
+                <span className={styles.keyHint} aria-hidden="true">
+                  {i + 1}
+                </span>
+                <span className={styles.answerLabel}>{option}</span>
+                {statusIcon && (
+                  <span className={styles.statusIcon} aria-hidden="true">
+                    {statusIcon}
+                  </span>
+                )}
+              </button>
+            );
+          })}
+        </div>
+
+        <p className={styles.keyboardTip}>
+          Raccourcis clavier : touches <kbd>1</kbd> à <kbd>4</kbd> pour
+          répondre, <kbd>Entrée</kbd> pour continuer.
+        </p>
+
+        {isAnswered && (
+          <div
+            className={`${styles.feedbackBox} ${isCorrectAnswer ? styles.feedbackSuccess : styles.feedbackError}`}
+            role="status"
+            aria-live="polite"
+          >
+            <div className={styles.feedbackContent}>
+              <p className={styles.feedbackTitle}>
+                {isCorrectAnswer
+                  ? 'Bonne réponse ! (+50 XP)'
+                  : `Pas tout à fait — la bonne réponse était : ${currentQ.options[currentQ.correct]}`}
+              </p>
+              {currentQ.feedback && (
+                <p className={styles.feedbackText}>{currentQ.feedback}</p>
+              )}
+            </div>
+
+            <button
+              ref={nextButtonRef}
+              type="button"
+              className={styles.nextBtn}
+              onClick={handleNext}
+            >
+              {isLastQuestion ? 'Voir mes résultats →' : 'Question suivante →'}
+            </button>
+          </div>
+        )}
       </div>
-    </div>
+    </section>
   );
 }

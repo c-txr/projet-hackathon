@@ -1,25 +1,36 @@
 import { useEffect } from 'react';
-import './LandingPage.css'
+import styles from './LandingPage.module.css';
 
 export default function LandingPage({ onNext }) {
-
-    useEffect(() => {
-    // on lance un chrono de 3000ms (3 secondes)
+  useEffect(() => {
     const timer = setTimeout(() => {
-      onNext(); // une fois le temps écoulé, on passe à l'étape suivante //
+      onNext();
     }, 3000);
     return () => clearTimeout(timer);
-    }, [onNext]); 
-    
+  }, [onNext]);
+
   return (
-      <div className="screen-content">
-          <img src="/assets/mascotte-reading.gif" alt="Wiki Logo" className="logo-gif" />
-          <h1 className="app-title">Wiki Learn</h1>
-        <div className="loader">
-          <span />
-          <span />
-          <span />
+    <main className={styles.page}>
+      <div className={styles.card}>
+        <img
+          src="/assets/mascotte-reading.gif"
+          alt="Mascotte Bébé Globe en train de lire"
+          className={styles.logoGif}
+        />
+        <h1 className={styles.title}>Wiki Learn</h1>
+        <p className={styles.subtitle}>Lis. Réponds. Progresse.</p>
+
+        <div
+          className={styles.loader}
+          role="status"
+          aria-live="polite"
+          aria-label="Chargement de Wiki Learn"
+        >
+          <span aria-hidden="true" />
+          <span aria-hidden="true" />
+          <span aria-hidden="true" />
         </div>
       </div>
+    </main>
   );
 }

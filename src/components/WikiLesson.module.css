@@ -1,0 +1,222 @@
+.container {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+}
+
+.topBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.backLink {
+  background: transparent;
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-pill);
+  padding: 7px 14px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.backLink:hover {
+  background-color: var(--bg-hover);
+  color: var(--text-primary);
+}
+
+.categoryTag {
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--wiki-blue);
+  background-color: var(--wiki-blue-soft);
+  border: 1px solid var(--wiki-blue-border);
+  padding: 5px 12px;
+  border-radius: var(--radius-pill);
+}
+
+.articleCard {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: var(--space-6);
+  box-shadow: var(--shadow-sm);
+}
+
+.articleHeader {
+  padding-bottom: var(--space-4);
+  margin-bottom: var(--space-5);
+  border-bottom: 1px solid var(--border-default);
+}
+
+.sourceNote {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  margin-bottom: var(--space-2);
+}
+
+.articleTitle {
+  font-size: clamp(1.65rem, 4vw, 2.25rem);
+  font-weight: 700;
+}
+
+.articleDesc {
+  margin-top: var(--space-2);
+  font-size: 0.95rem;
+  font-style: italic;
+  color: var(--text-secondary);
+}
+
+.loadingState {
+  padding: var(--space-10) var(--space-4);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-4);
+  color: var(--text-secondary);
+  text-align: center;
+}
+
+.loadingSpinner {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 3px solid var(--border-default);
+  border-top-color: var(--wiki-blue);
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.articleBody {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+}
+
+.figure {
+  align-self: center;
+  padding: var(--space-2);
+  background-color: var(--bg-surface-subtle);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  max-width: 240px;
+}
+
+.thumbnail {
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius-sm);
+  object-fit: cover;
+}
+
+.figcaption {
+  margin-top: var(--space-2);
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  text-align: center;
+}
+
+.prose {
+  font-size: 1.04rem;
+  line-height: 1.72;
+  color: var(--text-primary);
+  max-width: 68ch;
+}
+
+.ctaBar {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: var(--space-5);
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  align-items: stretch;
+}
+
+.ctaInfo {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+.miniMascot {
+  width: 64px;
+  height: 64px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+.ctaTitle {
+  font-family: var(--font-serif);
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.ctaMeta {
+  font-size: 0.88rem;
+  color: var(--text-secondary);
+  margin-top: 2px;
+}
+
+.quizBtn {
+  padding: 13px 28px;
+  border-radius: var(--radius-pill);
+  border: none;
+  background-color: var(--wiki-blue);
+  color: var(--text-on-accent);
+  font-family: var(--font-serif);
+  font-size: 1.05rem;
+  font-weight: 700;
+  white-space: nowrap;
+  transition: background-color 0.15s ease, transform 0.15s ease;
+}
+
+.quizBtn:hover:not(:disabled) {
+  background-color: var(--wiki-blue-hover);
+  transform: translateY(-1px);
+}
+
+.quizBtn:disabled {
+  opacity: 0.55;
+}
+
+@media (min-width: 768px) {
+  .articleCard {
+    padding: var(--space-8);
+  }
+
+  .articleBody {
+    display: block;
+  }
+
+  .articleBody::after {
+    content: '';
+    display: block;
+    clear: both;
+  }
+
+  .figure {
+    float: right;
+    margin: 0 0 var(--space-4) var(--space-6);
+    width: 220px;
+  }
+
+  .ctaBar {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    padding: var(--space-5) var(--space-6);
+  }
+}

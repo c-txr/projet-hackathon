@@ -1,29 +1,29 @@
 import { useState } from 'react';
 import LandingPage from './components/LandingPage';
-import Accueil from './components/Accueil';
+import WelcomePage from './components/WelcomePage';
 import PseudoChoice from './components/PseudoChoice';
 import ThemeChoice from './components/ThemeChoice';
 import WikiLesson from './components/WikiLesson';
 import Quiz from './components/Quiz';
 import ResultPage from './components/ResultPage';
 import Dashboard from './components/Dashboard';
+import AppShell from './components/AppShell';
+import SettingsModal from './components/SettingsModal';
 import { THEME_IDS, getThemeById } from './data/themesConfig';
 import { useUserProgress } from './context/userProgressStore';
 import { useSound } from './context/soundStore';
-import './StyleGlobal.css';
+
+const STEP_TO_SECTION = {
+  4: 'themes',
+  5: 'lesson',
+  6: 'quiz',
+  7: 'result',
+  8: 'profile',
+};
 
 function App() {
-  const { userName, userXP, setUserName, addXP, resetProgress } =
-    useUserProgress();
-  const {
-    isMusicMuted,
-    isSfxMuted,
-    startExperience,
-    stopBackgroundMusic,
-    toggleMusic,
-    toggleSfx,
-    playClick,
-  } = useSound();
+  const { userName, setUserName, addXP, resetProgress } = useUserProgress();
+  const { startExperience, stopBackgroundMusic, playClick } = useSound();
 
   const [step, setStep] = useState(1);
   const [showSettings, setShowSettings] = useState(false);
@@ -46,81 +46,34 @@ function App() {
     setStep(1);
   };
 
+  if (step === 1) {
+    return <LandingPage onNext={() => setStep(2)} />;
+  }
+
+  if (step === 2) {
+    return <WelcomePage onNext={handleStartExperience} />;
+  }
+
+  if (step === 3) {
+    return (
+      <PseudoChoice
+        onNext={(name) => {
+          setUserName(name);
+          setStep(4);
+        }}
+      />
+    );
+  }
+
   return (
-    <div className="App">
-      <div className="phone-frame">
-        {step >= 4 && step <= 6 && (
-          <button
-            type="button"
-            className="settings-btn"
-            aria-label="Ouvrir les paramètres"
-            onClick={() => {
-              playClick();
-              setShowSettings(true);
-            }}
-          >
-            ⚙️
-          </button>
-        )}
-
-        {showSettings && (
-          <div className="settings-modal-overlay">
-            <div className="settings-modal-content">
-              <h2>Paramètres</h2>
-
-              <button
-                type="button"
-                className={`toggle-btn ${isMusicMuted ? 'muted' : 'active'}`}
-                onClick={toggleMusic}
-              >
-                {isMusicMuted ? '🔈 Musique : OFF' : '🔊 Musique : ON'}
-              </button>
-
-              <button
-                type="button"
-                className={`toggle-btn ${isSfxMuted ? 'muted' : 'active'}`}
-                onClick={toggleSfx}
-              >
-                {isSfxMuted
-                  ? '🔈 Effets Sonores : OFF'
-                  : '🔊 Effets Sonores : ON'}
-              </button>
-
-              <button
-                type="button"
-                className="toggle-btn reset-btn"
-                onClick={handleReset}
-              >
-                🔄 Réinitialiser la partie
-              </button>
-
-              <button
-                type="button"
-                className="close-settings-btn"
-                onClick={() => {
-                  playClick();
-                  setShowSettings(false);
-                }}
-              >
-                Fermer ✖️
-              </button>
-            </div>
-          </div>
-        )}
-
-        {step === 1 && <LandingPage onNext={() => setStep(2)} />}
-
-        {step === 2 && <Accueil onNext={handleStartExperience} />}
-
-        {step === 3 && (
-          <PseudoChoice
-            onNext={(name) => {
-              setUserName(name);
-              setStep(4);
-            }}
-          />
-        )}
-
+    <>
+      <AppShell
+        activeSection={STEP_TO_SECTION[step] || 'themes'}
+        showRightRail={step !== 8}
+        onNavigateThemes={() => setStep(4)}
+        onNavigateProfile={() => setStep(8)}
+        onOpenSettings={() => setShowSettings(true)}
+      >
         {step === 4 && (
           <ThemeChoice
             pseudo={userName}
@@ -128,16 +81,13 @@ function App() {
               setCategory(themeId);
               setStep(5);
             }}
-            onOpenProfile={() => {
-              playClick();
-              setStep(8);
-            }}
           />
         )}
 
         {step === 5 && (
           <WikiLesson
             theme={category}
+            onBack={() => setStep(4)}
             onReady={() => {
               playClick();
               setStep(6);
@@ -150,6 +100,7 @@ function App() {
             questions={activeTheme.questions}
             category={activeTheme.id}
             title={activeTheme.title}
+            isSettingsOpen={showSettings}
             onFinish={(score) => {
               setFinalScore(score);
               addXP(activeTheme.id, score);
@@ -164,18 +115,19 @@ function App() {
             score={finalScore}
             category={category}
             onRestart={() => setStep(4)}
+            onOpenProfile={() => setStep(8)}
           />
         )}
 
-        {step === 8 && (
-          <Dashboard
-            userName={userName}
-            userXP={userXP}
-            onBack={() => setStep(4)}
-          />
-        )}
-      </div>
-    </div>
+        {step === 8 && <Dashboard onBack={() => setStep(4)} />}
+      </AppShell>
+
+      <SettingsModal
+        isOpen={showSettings}
+        onClose={() => setShowSettings(false)}
+        onReset={handleReset}
+      />
+    </>
   );
 }
 
