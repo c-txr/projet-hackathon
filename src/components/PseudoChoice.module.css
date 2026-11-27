@@ -122,3 +122,43 @@
     padding: 42px 34px;
   }
 }
+
+/* Mode Paysage Mobile (874x402) */
+@media (max-height: 520px) {
+  .page {
+    padding: 12px 24px;
+  }
+
+  .stage {
+    max-width: 640px;
+    flex-direction: row;
+    align-items: center;
+    gap: var(--space-6);
+  }
+
+  .mascotImg {
+    width: 118px;
+    flex-shrink: 0;
+  }
+
+  .card {
+    padding: 20px 24px;
+    border-radius: 30px;
+  }
+
+  .title {
+    font-size: 1.25rem;
+    margin-bottom: 12px;
+  }
+
+  .input {
+    height: 44px;
+    font-size: 0.98rem;
+  }
+
+  .submitBtn {
+    margin-top: 14px;
+    font-size: 1.05rem;
+    padding: 8px 36px;
+  }
+}

@@ -2,7 +2,7 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: var(--space-5);
+  gap: var(--space-3);
   width: 100%;
 }
 
@@ -38,7 +38,7 @@
 
 .brandTitle {
   font-family: var(--font-serif);
-  font-size: clamp(1.5rem, 5vw, 1.85rem);
+  font-size: clamp(1.38rem, 4.6vw, 1.85rem);
   font-weight: 700;
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -47,9 +47,9 @@
 }
 
 .subtitle {
-  margin-top: 4px;
+  margin-top: 2px;
   font-family: var(--font-serif);
-  font-size: clamp(1rem, 3.2vw, 1.2rem);
+  font-size: clamp(0.95rem, 3vw, 1.2rem);
   color: var(--text-secondary);
 }
 
@@ -63,31 +63,32 @@
   white-space: nowrap;
 }
 
-/* Illustration intégrale non rognée + mascotte libre sans cercle */
+/* Image libre sans bandes blanches latérales + mascotte libre */
 .visualContainer {
   position: relative;
-  width: 100%;
-  max-width: 520px;
-  display: flex;
+  display: inline-flex;
   justify-content: center;
-  margin-bottom: var(--space-3);
+  align-items: center;
+  width: fit-content;
+  max-width: 100%;
+  margin: 0 auto var(--space-3);
 }
 
 .mainImg {
-  width: 100%;
-  max-height: clamp(160px, 30dvh, 250px);
+  display: block;
+  width: auto;
+  max-width: 100%;
+  max-height: clamp(130px, 21dvh, 185px);
   height: auto;
   object-fit: contain;
-  border-radius: 6px;
-  border: 1px solid var(--border-subtle);
-  background-color: var(--bg-surface);
+  border-radius: 10px;
 }
 
 .mascot {
   position: absolute;
-  right: -6px;
-  bottom: -22px;
-  width: clamp(72px, 16vw, 96px);
+  right: 4px;
+  bottom: -16px;
+  width: clamp(62px, 14vw, 88px);
   height: auto;
   object-fit: contain;
   pointer-events: none;
@@ -108,13 +109,13 @@
 
 .question {
   font-family: var(--font-serif);
-  font-size: clamp(1.12rem, 3.4vw, 1.35rem);
+  font-size: clamp(1.06rem, 3.3vw, 1.35rem);
   font-weight: 700;
-  line-height: 1.4;
+  line-height: 1.35;
   text-align: center;
   color: var(--text-primary);
   max-width: 58ch;
-  padding: var(--space-1) var(--space-2);
+  padding: 2px var(--space-2);
 }
 
 /* Boutons signature en pilules blanches à fine bordure et texte Georgia centré */
@@ -123,20 +124,20 @@
   max-width: 600px;
   display: grid;
   grid-template-columns: 1fr;
-  gap: 13px;
+  gap: 9px;
 }
 
 .answerBtn {
   position: relative;
   width: 100%;
-  min-height: 54px;
-  padding: 14px 40px;
+  min-height: 46px;
+  padding: 10px 36px;
   border-radius: var(--radius-pill);
   border: 1px solid var(--border-ink);
   background-color: var(--bg-surface);
   color: var(--text-primary);
   font-family: var(--font-serif);
-  font-size: 1rem;
+  font-size: 0.96rem;
   text-align: center;
   display: flex;
   align-items: center;
@@ -161,10 +162,10 @@
 
 .statusIcon {
   position: absolute;
-  right: 18px;
+  right: 16px;
   font-family: var(--font-sans);
   font-weight: 800;
-  font-size: 0.95rem;
+  font-size: 0.92rem;
 }
 
 .answerCorrect {
@@ -187,25 +188,28 @@
 
 .xpBonus {
   font-family: var(--font-serif);
-  font-size: 1.35rem;
+  font-size: 1.15rem;
   font-weight: 700;
   color: var(--success);
   animation: xpRise 0.55s ease-out both;
 }
 
-/* Encart feedback pédagogique sobre */
+/* Encart feedback pédagogique sobre et compact sur mobile */
 .feedbackBox {
   width: 100%;
   max-width: 600px;
-  padding: var(--space-4) var(--space-5);
+  padding: 12px 14px;
   border-radius: var(--radius-md);
   border: 1px solid var(--border-subtle);
   border-left: 4px solid var(--border-ink);
   background-color: var(--bg-surface-subtle);
   display: flex;
   flex-direction: column;
-  gap: var(--space-3);
+  gap: 10px;
   text-align: left;
+  scroll-margin-bottom: calc(
+    var(--bottom-bar-height) + env(safe-area-inset-bottom) + 28px
+  );
 }
 
 .feedbackSuccess {
@@ -221,31 +225,31 @@
 .feedbackTextWrap {
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: 3px;
 }
 
 .feedbackLead {
   font-family: var(--font-serif);
   font-weight: 700;
-  font-size: 0.98rem;
+  font-size: 0.94rem;
   color: var(--text-primary);
 }
 
 .feedbackBody {
-  font-size: 0.93rem;
-  line-height: 1.55;
+  font-size: 0.89rem;
+  line-height: 1.48;
   color: var(--text-primary);
 }
 
 .nextBtn {
   align-self: flex-end;
-  padding: 10px 26px;
+  padding: 9px 24px;
   border-radius: var(--radius-pill);
   border: 1px solid var(--border-ink);
   background-color: var(--wiki-blue);
   color: var(--text-on-accent);
   font-family: var(--font-serif);
-  font-size: 0.98rem;
+  font-size: 0.95rem;
   font-weight: 700;
   box-shadow: 0 3px 0 var(--wiki-blue-shadow);
   white-space: nowrap;
@@ -261,7 +265,7 @@
   display: none;
 }
 
-/* Barre de progression fine et minimaliste (fidèle à l'original) */
+/* Barre de progression fine et minimaliste */
 .progressTrack {
   width: 100%;
   max-width: 600px;
@@ -269,7 +273,7 @@
   background-color: var(--border-subtle);
   border-radius: var(--radius-pill);
   overflow: hidden;
-  margin-top: var(--space-2);
+  margin-top: var(--space-1);
 }
 
 .progressBar {
@@ -285,7 +289,7 @@
     transform: translateY(0);
   }
   50% {
-    transform: translateY(-8px);
+    transform: translateY(-7px);
   }
 }
 
@@ -326,9 +330,29 @@
 }
 
 @media (min-width: 640px) {
+  .container {
+    gap: var(--space-5);
+  }
+
+  .mainImg {
+    max-height: 245px;
+  }
+
+  .mascot {
+    right: -14px;
+    bottom: -20px;
+    width: 92px;
+  }
+
   .answersList {
     grid-template-columns: repeat(2, 1fr);
     gap: 14px;
+  }
+
+  .answerBtn {
+    min-height: 54px;
+    padding: 14px 40px;
+    font-size: 1rem;
   }
 
   .keyHint {
@@ -357,6 +381,7 @@
     flex-direction: row;
     align-items: center;
     justify-content: space-between;
+    padding: var(--space-4) var(--space-5);
   }
 
   .nextBtn {
@@ -380,5 +405,76 @@
     font-size: 0.74rem;
     font-weight: 600;
     color: var(--text-primary);
+  }
+}
+
+/* Mode Paysage Mobile (ex. iPhone 874x402) */
+@media (max-height: 520px) {
+  .container {
+    gap: 8px;
+  }
+
+  .brandTitle {
+    font-size: 1.2rem;
+  }
+
+  .subtitle {
+    font-size: 0.88rem;
+    margin-top: 1px;
+  }
+
+  .visualContainer {
+    margin-bottom: 6px;
+  }
+
+  .mainImg {
+    max-height: 112px;
+  }
+
+  .mascot {
+    width: 54px;
+    right: -10px;
+    bottom: -10px;
+  }
+
+  .question {
+    font-size: 1rem;
+    padding: 0;
+  }
+
+  .answersList {
+    gap: 8px;
+  }
+
+  .answerBtn {
+    min-height: 38px;
+    padding: 7px 34px;
+    font-size: 0.9rem;
+  }
+
+  .xpBonus {
+    font-size: 1rem;
+  }
+
+  .feedbackBox {
+    padding: 8px 12px;
+    gap: 10px;
+  }
+
+  .feedbackLead {
+    font-size: 0.86rem;
+  }
+
+  .feedbackBody {
+    font-size: 0.82rem;
+  }
+
+  .nextBtn {
+    padding: 7px 18px;
+    font-size: 0.88rem;
+  }
+
+  .keyboardTip {
+    display: none;
   }
 }

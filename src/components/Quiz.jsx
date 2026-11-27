@@ -18,6 +18,7 @@ export default function Quiz({
   const [selectedAnswer, setSelectedAnswer] = useState(null);
 
   const nextButtonRef = useRef(null);
+  const feedbackBoxRef = useRef(null);
 
   const themeConfig = getThemeById(category);
   const currentQ = questions[index];
@@ -61,9 +62,21 @@ export default function Quiz({
   };
 
   useEffect(() => {
-    if (isAnswered) {
-      nextButtonRef.current?.focus();
+    if (!isAnswered) return;
+
+    const prefersReducedMotion =
+      typeof window !== 'undefined' &&
+      typeof window.matchMedia === 'function' &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    if (typeof feedbackBoxRef.current?.scrollIntoView === 'function') {
+      feedbackBoxRef.current.scrollIntoView({
+        behavior: prefersReducedMotion ? 'auto' : 'smooth',
+        block: 'nearest',
+      });
     }
+
+    nextButtonRef.current?.focus({ preventScroll: true });
   }, [isAnswered]);
 
   useEffect(() => {
@@ -118,7 +131,10 @@ export default function Quiz({
           </p>
         </div>
 
-        <span className={styles.counter} aria-label={`Question ${index + 1} sur ${questions.length}`}>
+        <span
+          className={styles.counter}
+          aria-label={`Question ${index + 1} sur ${questions.length}`}
+        >
           {index + 1} / {questions.length}
         </span>
       </header>
@@ -200,6 +216,7 @@ export default function Quiz({
 
       {isAnswered && (
         <div
+          ref={feedbackBoxRef}
           className={`${styles.feedbackBox} ${isCorrectAnswer ? styles.feedbackSuccess : styles.feedbackError}`}
           role="status"
           aria-live="polite"

@@ -1,13 +1,13 @@
 .container {
   display: flex;
   flex-direction: column;
-  gap: var(--space-6);
+  gap: var(--space-3);
 }
 
 .header {
   position: relative;
   text-align: center;
-  padding-bottom: var(--space-4);
+  padding-bottom: var(--space-2);
   border-bottom: 1px solid var(--border-subtle);
 }
 
@@ -168,19 +168,19 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: var(--space-5);
+  gap: var(--space-3);
 }
 
 .figure {
-  padding: 6px;
+  padding: 5px;
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-sm);
   background-color: var(--bg-surface);
 }
 
 .thumbnail {
-  max-width: 210px;
-  max-height: 220px;
+  max-width: 128px;
+  max-height: 128px;
   width: auto;
   height: auto;
   object-fit: contain;
@@ -188,14 +188,14 @@
 
 .extract {
   font-family: var(--font-serif);
-  font-size: clamp(1rem, 2.8vw, 1.08rem);
-  line-height: 1.72;
+  font-size: clamp(0.95rem, 2.6vw, 1.05rem);
+  line-height: 1.6;
   color: var(--text-primary);
   text-align: left;
 }
 
 .sourceRow {
-  margin-top: var(--space-5);
+  margin-top: var(--space-2);
   text-align: center;
 }
 
@@ -214,12 +214,12 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: var(--space-3);
-  margin-top: var(--space-2);
+  gap: 6px;
+  margin-top: 0;
 }
 
 .miniMascot {
-  width: 84px;
+  width: 52px;
   height: auto;
   object-fit: contain;
 }
@@ -228,8 +228,8 @@
   background-color: var(--wiki-blue);
   color: var(--text-on-accent);
   font-family: var(--font-serif);
-  font-size: 1.2rem;
-  padding: 13px 40px;
+  font-size: 1.12rem;
+  padding: 11px 36px;
   border-radius: var(--radius-pill);
   border: 1px solid var(--border-ink);
   box-shadow: 0 4px 0 var(--wiki-blue-shadow);
@@ -279,7 +279,61 @@
     margin: 4px 0 var(--space-4) var(--space-6);
   }
 
+  .thumbnail {
+    max-width: 200px;
+    max-height: 210px;
+  }
+
   .sourceRow {
     text-align: left;
+  }
+
+  .miniMascot {
+    width: 80px;
+  }
+}
+
+/* Mode Paysage Mobile (874x402) */
+@media (max-height: 520px) {
+  .container {
+    gap: 12px;
+  }
+
+  .header {
+    padding-bottom: 8px;
+  }
+
+  .brandTitle {
+    font-size: 1.3rem;
+  }
+
+  .subtitle {
+    font-size: 0.96rem;
+    margin-top: 2px;
+  }
+
+  .thumbnail {
+    max-width: 125px;
+    max-height: 125px;
+  }
+
+  .extract {
+    font-size: 0.94rem;
+    line-height: 1.55;
+  }
+
+  .footer {
+    flex-direction: row;
+    justify-content: center;
+    gap: 14px;
+  }
+
+  .miniMascot {
+    width: 50px;
+  }
+
+  .quizBtn {
+    padding: 9px 28px;
+    font-size: 1rem;
   }
 }

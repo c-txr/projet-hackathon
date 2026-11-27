@@ -111,3 +111,54 @@
     padding: 34px 40px;
   }
 }
+
+/* Mode Paysage Mobile (874x402) */
+@media (max-height: 520px) {
+  .page {
+    padding: 12px 24px;
+  }
+
+  .stage {
+    max-width: 720px;
+    display: grid;
+    grid-template-columns: auto 1fr;
+    grid-template-rows: auto auto auto;
+    align-items: center;
+    justify-items: center;
+    column-gap: var(--space-6);
+    row-gap: 10px;
+  }
+
+  .characterArea {
+    grid-column: 1;
+    grid-row: 1 / 4;
+    padding-top: 0;
+  }
+
+  .mascotImg {
+    max-height: 185px;
+    max-width: 210px;
+  }
+
+  .speechBubble {
+    width: 270px;
+    padding: 18px 24px;
+  }
+
+  .speechBubble::after {
+    display: none;
+  }
+
+  .bubbleText {
+    font-size: 1.05rem;
+  }
+
+  .tagline {
+    font-size: 0.9rem;
+  }
+
+  .ctaButton {
+    font-size: 1.05rem;
+    padding: 9px 32px;
+  }
+}

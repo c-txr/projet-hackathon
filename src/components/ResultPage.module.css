@@ -123,3 +123,59 @@
 .profileLink:hover {
   text-decoration: underline;
 }
+
+/* Mode Paysage Mobile (874x402) */
+@media (max-height: 520px) {
+  .container {
+    gap: 10px;
+    padding: 0;
+  }
+
+  .brandTitle {
+    font-size: 1.3rem;
+  }
+
+  .subtitle {
+    font-size: 0.98rem;
+  }
+
+  .mascotWrap {
+    margin: 0 auto;
+    padding: 2px;
+  }
+
+  .mascotImg {
+    width: 108px;
+  }
+
+  .xpBadge {
+    font-size: 0.92rem;
+    padding: 3px 11px;
+    top: -4px;
+    right: -10px;
+  }
+
+  .copy {
+    gap: 4px;
+  }
+
+  .badgeName {
+    font-size: 1.15rem;
+  }
+
+  .message {
+    font-size: 0.88rem;
+    line-height: 1.45;
+  }
+
+  .actions {
+    flex-direction: row;
+    gap: 16px;
+    margin-top: 2px;
+  }
+
+  .primaryBtn {
+    font-size: 1rem;
+    padding: 8px 30px;
+  }
+}

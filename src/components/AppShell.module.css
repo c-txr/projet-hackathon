@@ -15,8 +15,8 @@
   width: 100%;
   display: flex;
   justify-content: center;
-  padding: max(var(--space-4), env(safe-area-inset-top)) var(--space-4)
-    calc(var(--bottom-bar-height) + env(safe-area-inset-bottom) + var(--space-5));
+  padding: max(var(--space-3), env(safe-area-inset-top)) var(--space-4)
+    calc(var(--bottom-bar-height) + env(safe-area-inset-bottom) + var(--space-8));
 }
 
 .content {
@@ -252,5 +252,37 @@
 
   .main {
     padding: var(--space-8) var(--space-6) var(--space-10);
+  }
+}
+
+/* Mode Paysage Mobile (hauteur réduite, ex. 874x402) */
+@media (max-height: 520px) {
+  .headerInner {
+    height: 46px;
+  }
+
+  .brandIcon {
+    width: 24px;
+    height: 24px;
+  }
+
+  .brandName {
+    font-size: 1rem;
+  }
+
+  .profilePill {
+    padding: 4px 12px 4px 6px;
+    font-size: 0.82rem;
+  }
+
+  .settingsPill {
+    width: 32px;
+    height: 32px;
+    font-size: 0.95rem;
+  }
+
+  .main {
+    padding-top: var(--space-3);
+    padding-bottom: var(--space-5);
   }
 }
