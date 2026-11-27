@@ -1,60 +1,46 @@
-# Wiki Learn 
-Lis. Réponds. Progresse. Une plateforme d'apprentissage gamifiée, pensée Mobile First, qui transforme le savoir de Wikipedia en une aventure interactive.
+# Wiki Learn
 
-## Le Concept
-**Wiki Learn** repose sur une boucle d'apprentissage simplifiée et efficace en trois étapes, déclinée sur trois thématiques pour cette V1. (Histoire, Science, Culture):
+**Lis. Réponds. Progresse.**  
+Une application web d'apprentissage gamifiée, responsive (Mobile, Tablette et Desktop) et inspirée de l'identité éditoriale Wikimedia, qui transforme les articles de Wikipédia en mini-parcours interactifs.
 
-**Cours**: Lecture immersive via l'API Wikipedia.
+## Le concept
 
-**Test**: Validation des connaissances par un quiz dynamique.
+**Wiki Learn** repose sur une boucle pédagogique simple en 3 étapes, déclinée sur plusieurs thématiques (Histoire, Science, Culture) :
 
-**XP**: Gain d'expérience et déblocage de badges à l'égérie de notre mascotte **Bébé Globe**.
+1. **Cours (`WikiLesson`)** : lecture d'un extrait encyclopédique chargé en direct depuis l'API REST Wikipédia (avec skeleton UI, cache mémoire, gestion d'erreurs et lien vers l'article complet).
+2. **Quiz (`Quiz`)** : QCM dynamique de 5 questions avec feedback pédagogique affiché après chaque réponse, progression manuelle et raccourcis clavier (`1`–`4` et `Entrée`).
+3. **Progression & Badges (`Dashboard`)** : gain d'XP par thématique, déblocage de la collection de badges **Bébé Globe** et célébration de fin de quiz.
 
-## Fonctionnalités
-### Priorité 1: Le cœur (MVP)
-**WikiLesson**: Le cours, directement tiré de l'API Wikipedia. 
+## Architecture & fonctionnalités clés
 
-**WikiQuiz**: Un moteur de QCM dynamique qui interroge l'utilisateur sur les points clés du cours. Les questions sont chargées intelligemment via un catalogue JSON structuré par thématique.
+- **Layout responsive `AppShell`** :
+  - Mobile (`< 768px`) : plein écran fluide + Bottom Bar respectant `env(safe-area-inset-bottom)`.
+  - Tablette & Desktop (`>= 768px`) : Sidebar fixe à gauche, colonne centrale de lecture/jeu plafonnée à `800px` et panneau latéral droit de progression (`>= 1200px`).
+- **Design System Wikimedia & Dark Mode** : tokens CSS clair/sombre (`[data-theme="dark"]` ardoise/anthracite sans noir pur), isolation totale via **CSS Modules (`*.module.css`)**, accessibilité clavier & ARIA.
+- **Routing SPA (`react-router-dom`)** : routes propres (`/`, `/welcome`, `/pseudo`, `/themes`, `/lesson/:themeId`, `/quiz/:themeId`, `/result/:themeId`, `/profile`), gardes de navigation et configuration `vercel.json`.
+- **Moteur audio & persistance isolés** : `SoundContext` (gestion muet stricte et déverrouillage autoplay), `UserProgressContext` (`localStorage` sécurisé `try/catch`, catégories dérivées dynamiquement de `src/data/data.json`).
 
-**WikiXP & WikiBadges**: La progression gamifiée, chaque succès est récompensé instantanément, notamment par la customisation de notre mascotte selon le seuil d'XP.
+## Stack technique
 
-### Priorité 2: L'Expérience
-**Wiki Dashboard**: Une interface centralisée permettant de visualiser ses statistiques en temps réel (XP total, niveau actuel) et de naviguer entre les catalogues de thèmes. 
+- **Frontend** : React 19, Vite 7, React Router (`react-router-dom`)
+- **Styles** : CSS Modules + Design Tokens Wikimedia (Light / Dark)
+- **API** : Wikipedia REST API (`fr.wikipedia.org/api/rest_v1/page/summary/`)
+- **Effets** : `canvas-confetti` (respecte `prefers-reduced-motion`)
+- **Qualité & Tests** : ESLint 9, Vitest, Testing Library, GitHub Actions CI
+- **Déploiement** : Vercel (`vercel.json`)
 
-**Wiki Feedback**: Micro-interactions et animations (confettis, barres de progression, feedbacks d'erreurs). Grâce à des animations CSS précises et la bibliothèque canvas-confetti, chaque victoire est célébrée. À l'inverse, des feedbacks visuels (secousses, mascottes) accompagnent l'utilisateur dans l'erreur sans le décourager.
-
-### Priorité 3: L'Engagement (Bonus)
-**Leaderboard**: Classement simulé via localStorage pour comparer les scores par thématique.
-
-*Certaines de ces fonctionnalités ont pu être développées, suivant l'ordre de priorités, au cours de ce Hackathon 72h, et d'autres restent à l'être pour une potentielle V2.*
-
-## Tech Stack
-Frontend: **React.js (Vite)**
-
-Styles: **CSS3 (Flexbox/Grid, Animations)**
-
-API: **Wikipedia REST API**
-
-Librairies: **canvas-confetti**
-
-Déploiement: **Netlify**
-
-### Installation
-Clone le dépôt:
+## Installation et commandes
 
 ```bash
-git clone [[https://github.com/c-txr/projet-data-anime.git](https://github.com/c-txr/projet-data-anime.git)](https://github.com/c-txr/projet-hackathon)
+git clone https://github.com/c-txr/projet-hackathon.git
 cd projet-hackathon
-```
-Installe les dépendances:
-
-```bash
 npm install
 ```
 
-Lance le projet en local:
-
-```bash
-npm run dev
-```
-
+| Commande | Description |
+| :--- | :--- |
+| `npm run dev` | Lance le serveur de développement Vite |
+| `npm run build` | Génère le bundle de production dans `dist/` |
+| `npm run preview` | Prévisualise le build de production localement |
+| `npm run lint` | Vérifie la qualité du code avec ESLint |
+| `npm run test` | Exécute la suite de tests unitaires Vitest |

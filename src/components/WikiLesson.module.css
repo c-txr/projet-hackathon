@@ -71,29 +71,118 @@
   color: var(--text-secondary);
 }
 
-.loadingState {
-  padding: var(--space-10) var(--space-4);
+/* Skeleton UI */
+.skeletonLayout {
   display: flex;
   flex-direction: column;
+  gap: var(--space-5);
+}
+
+.skeletonMedia {
+  align-self: center;
+  width: 200px;
+  height: 150px;
+  border-radius: var(--radius-md);
+  background: linear-gradient(
+    90deg,
+    var(--bg-surface-subtle) 25%,
+    var(--bg-hover) 50%,
+    var(--bg-surface-subtle) 75%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.4s ease-in-out infinite;
+}
+
+.skeletonLines {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.skeletonLine {
+  height: 15px;
+  border-radius: var(--radius-sm);
+  background: linear-gradient(
+    90deg,
+    var(--bg-surface-subtle) 25%,
+    var(--bg-hover) 50%,
+    var(--bg-surface-subtle) 75%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.4s ease-in-out infinite;
+}
+
+.skeletonFull {
+  width: 100%;
+}
+
+.skeletonWide {
+  width: 88%;
+}
+
+.skeletonMed {
+  width: 72%;
+}
+
+.skeletonShort {
+  width: 48%;
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+/* Error state */
+.errorBox {
+  padding: var(--space-5);
+  border-radius: var(--radius-md);
+  background-color: var(--error-bg);
+  border: 1px solid var(--error);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.errorTitle {
+  font-family: var(--font-serif);
+  font-size: 1.08rem;
+  font-weight: 700;
+  color: var(--error-text);
+}
+
+.errorText {
+  font-size: 0.94rem;
+  color: var(--text-primary);
+  line-height: 1.55;
+}
+
+.errorActions {
+  display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: var(--space-4);
-  color: var(--text-secondary);
-  text-align: center;
+  margin-top: var(--space-1);
 }
 
-.loadingSpinner {
-  width: 34px;
-  height: 34px;
-  border-radius: 50%;
-  border: 3px solid var(--border-default);
-  border-top-color: var(--wiki-blue);
-  animation: spin 0.8s linear infinite;
+.retryBtn {
+  padding: 9px 18px;
+  border-radius: var(--radius-pill);
+  border: none;
+  background-color: var(--wiki-blue);
+  color: var(--text-on-accent);
+  font-size: 0.9rem;
+  font-weight: 700;
+  transition: background-color 0.15s ease;
 }
 
-@keyframes spin {
-  to {
-    transform: rotate(360deg);
-  }
+.retryBtn:hover {
+  background-color: var(--wiki-blue-hover);
 }
 
 .articleBody {
@@ -130,6 +219,26 @@
   line-height: 1.72;
   color: var(--text-primary);
   max-width: 68ch;
+}
+
+.articleFooter {
+  margin-top: var(--space-5);
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--border-subtle);
+}
+
+.externalLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--wiki-blue);
+  text-decoration: none;
+}
+
+.externalLink:hover {
+  text-decoration: underline;
 }
 
 .ctaBar {
@@ -195,6 +304,17 @@
 @media (min-width: 768px) {
   .articleCard {
     padding: var(--space-8);
+  }
+
+  .skeletonLayout {
+    flex-direction: row-reverse;
+    align-items: flex-start;
+  }
+
+  .skeletonMedia {
+    flex-shrink: 0;
+    width: 210px;
+    height: 160px;
   }
 
   .articleBody {
